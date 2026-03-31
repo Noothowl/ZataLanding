@@ -1,0 +1,5 @@
+### Restaurar compañia
+PATCH HTTP://localhost:7777/api/companies/restore/2
+
+### Restaurar usuario manager
+PATCH HTTP://localhost:7777/api/users/restore/6

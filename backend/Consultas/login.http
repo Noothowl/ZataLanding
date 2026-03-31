@@ -1,0 +1,23 @@
+###Login
+POST http://localhost:7777/api/auth/login
+Content-Type: application/json
+
+{
+    "identifier": "admin@test.com",
+    "password": "password123"        
+} 
+    
+###Login Manager
+POST http://localhost:7777/api/auth/login
+Content-Type: application/json
+
+{
+    "identifier": "manager9@test.com",
+    "password": "password123"
+}
+
+###Renovar token
+POST http://localhost:7777/api/auth/renew
+
+###Logout
+POST http://localhost:7777/api/auth/logout

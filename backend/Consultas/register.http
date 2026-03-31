@@ -1,0 +1,52 @@
+### Registrar compañia
+POST http://localhost:7777/api/companies
+Content-Type: application/json
+
+{
+  "name": "Test Company 6",
+  "slug": "test6"
+}
+
+### Registrar usuario manager
+POST http://localhost:7777/api/users/managers
+Content-Type: application/json
+
+{
+  "companyId": 3,
+  "username": "managersas9",
+  "email": "manager9@test.com",
+  "password": "password123",
+  "phone" : "12345678"
+}
+
+### Registrar usuario interno - Admin
+POST http://localhost:7777/api/users/internal
+Content-Type: application/json
+
+{
+  "companyId": 2,
+  "username": "internalsas14",
+  "email": "internal14@test.com",
+  "password": "password123"
+}
+
+### Registrar usuario interno - Manager
+POST http://localhost:7777/api/users/internal
+Content-Type: application/json
+
+{
+  "username": "internalsas14",
+  "email": "internal14@test.com",
+  "password": "password123"
+}
+
+### Registrar usuario interno para compañia 12
+POST http://localhost:7777/api/users/internal
+Content-Type: application/json
+
+{
+  "companyId": 12,
+  "username": "internalsas9",
+  "email": "internal10@test.com",
+  "password": "password123"
+}

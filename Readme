@@ -1,0 +1,22 @@
+Landing page para "mostrar" algunos de los proyectos de Zata Tech
+La idea es promocionar los proyectos que se puedan/ quieran mostrar
+
+
+Requerimientos:
+-Que sea facil de usar, esta pensada para ser utilizada por personas que no utiliza tanto la tecnologia,
+por lo que debo poner especial enfasis en hacer lo más  sencillo de usar el chatbot ->
+-Para el chatbot diseñar una interfaz amigable, con botones y opciones claras para guiar al usuario.
+En palabras mas sencillas, entregara diversas opciones, para que el usuario no tenga que escribir, y sepa que "opciones" tiene para comunicarse con el chatbot.
+-Por otra parte, el sistema debe contar con un sistema de registro de citas, para que los usuarios puedan agendar reuniones o consultas con el equipo de Zata Tech.
+-Este sistema de registro de citas debe ser intuitivo y fácil de usar, permitiendo a los usuarios seleccionar fechas y horas disponibles de manera rápida. (Consultar aun cual es la disponibilidad para las reuniones)
+-Una especie de intranet, en la que podran ingresar usuarios con sus contraseñas (crear un panel de administracion, para manejar el tema de usuarios), la asignacion o comunicacion de usuarios y contraseñas a los clientes sera manejado en reuniones.
+  En esta "intranet" se podran ver proyectos más "privados". 
+
+
+-------Ver si es que se puede implementar un sistema de notificaciones (ver tema de costos y tiempo) 
+
+
+
+
+Color primario: #359734
+Color secundario: #161616

@@ -1,0 +1,139 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "windows"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Company {
+  id_company Int    @id @default(autoincrement())
+  name       String @unique
+  slug       String @unique
+
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt DateTime? @db.Timestamptz(6)
+
+  users User[]
+}
+
+model User {
+  id_user  Int     @id @default(autoincrement()) //Cambiar a UUID y con ello cambiar los parseInt de los controllers--------------------------------------------
+  username String
+  email    String  @unique
+  password String
+  phone    String? @unique
+  role     ROLE    @default(USUARIO_INTERNO)
+
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt DateTime? @db.Timestamptz(6)
+
+  company_id    Int
+  company       Company        @relation(fields: [company_id], references: [id_company])
+  appointments  Appointment[]
+  refreshTokens RefreshToken[]
+
+  @@unique([company_id, username])
+}
+
+model RefreshToken {
+  id_refresh_token Int      @id @default(autoincrement())
+  token            String   @unique
+  userId           Int
+  user             User     @relation(fields: [userId], references: [id_user])
+  revoked          Boolean  @default(false)
+  expiresAt        DateTime @db.Timestamptz(6)
+  createdAt        DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model Appointment {
+  id_appointment Int               @id @default(autoincrement())
+  date           DateTime          @db.Timestamptz(6)
+  status         AppointmentStatus @default(PENDIENTE)
+
+  user_id Int
+  user    User @relation(fields: [user_id], references: [id_user])
+
+  messages Message[]
+
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt DateTime? @db.Timestamptz(6)
+}
+
+model Message {
+  id_message Int       @id @default(autoincrement())
+  template   String
+  status     Status    @default(PENDIENTE)
+  sentAt     DateTime? @db.Timestamptz(6)
+
+  appointment_id Int
+  appointment    Appointment @relation(fields: [appointment_id], references: [id_appointment])
+}
+
+model Product {
+  id_product  Int     @id @default(autoincrement())
+  name        String  @unique
+  description String
+  icon        String
+  image_url   String  @unique
+  backgroundImage String?  @db.Text
+  summary     String  @db.VarChar(150)
+  slogan      String  @db.VarChar(100)
+  shortDescription  String  @db.Text
+  ctaText     String  @default("Cotizar Sistema") @db.VarChar(50)
+  detailedDescription String
+  features    String[]
+  themeColor  String  @default("green") @db.VarChar(20)
+  exclusive   Boolean @default(false)
+  isActive    Boolean @default(true)
+
+  category_id Int
+  category    Category @relation(fields: [category_id], references: [id_category])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Category {
+  id_category Int    @id @default(autoincrement())
+  name        String
+
+  products Product[]
+}
+
+model QuoteRequest {
+  id_quote     Int      @id @default(autoincrement())
+  productName  String   @db.VarChar(150) 
+  name         String   @db.VarChar(100)
+  organization String   @db.VarChar(100)
+  email        String   @db.VarChar(150)
+  phone        String?  @db.VarChar(50)  
+  message      String   @db.Text
+  status       String   @default("PENDIENTE") @db.VarChar(20)
+  createdAt    DateTime @default(now())
+}
+
+enum ROLE {
+  ADMINISTRADOR_ZATA
+  ADMINISTRADOR_INTERNO
+  USUARIO_INTERNO
+}
+
+enum AppointmentStatus {
+  PENDIENTE
+  CONFIRMADA
+  CANCELADA
+}
+
+enum Status {
+  PENDIENTE
+  RECORDADO
+  ENVIADO
+  LEIDO
+  VISTO
+  FALLIDO
+}

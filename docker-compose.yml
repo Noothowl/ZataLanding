@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  # -----------------------------------
+  # 1. BASE DE DATOS (PostgreSQL)
+  # -----------------------------------
+  # Datos de prueba, cambiarlos al subir a produccion
+  db:
+    image: postgres:17-alpine
+    container_name: postgres_db
+    restart: always
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data 
+
+  # -----------------------------------
+  # 2. BACKEND (Node + Express)
+  # -----------------------------------
+  backend:
+    build: ./backend
+    container_name: backend_api
+    env_file:
+      - ./backend/.env
+    ports:
+      - "${BACKEND_PORT}:${BACKEND_PORT}" 
+    environment:
+      
+      DATABASE_URL: "postgresql://${DB_USER}:${DB_PASSWORD}@db:${DB_PORT}/${DB_NAME}?schema=public"
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: ${BACKEND_PORT}
+      FRONTEND_URL: "http://localhost:${FRONTEND_PORT}"
+      NODE_ENV: "development"
+    depends_on:
+      - db
+    volumes:
+      - ./backend:/app         
+      - /app/node_modules       
+    command: npm run dev
+
+  # -----------------------------------
+  # 3. FRONTEND (React + Vite)
+  # -----------------------------------
+  frontend:
+    build: ./frontend
+    container_name: frontend_react
+    env_file:
+      - ./frontend/.env
+    ports:
+      - "${FRONTEND_PORT}:${FRONTEND_PORT}" 
+    environment:
+      VITE_API_URL: "http://localhost:${BACKEND_PORT}"
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./frontend:/app         
+      - /app/node_modules       
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

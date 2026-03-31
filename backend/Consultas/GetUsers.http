@@ -1,0 +1,8 @@
+### Obtener todos los usuarios
+GET http://localhost:7777/api/users/
+
+### Obtener usuarios por compañía
+GET http://localhost:7777/api/users/company/2
+
+### Obtener mi perfil
+GET http://localhost:7777/api/users/profile

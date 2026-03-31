@@ -1,0 +1,60 @@
+.cardContainer{
+    position: relative;
+    transition: all 0.3s ease-in-out;
+    z-index:0;
+    cursor: pointer;
+    
+}
+.cardContainer:hover{
+    transform: perspective(250px) rotateX(10deg) translateY(-5%) translateZ(0);
+}
+.bgImage{
+    box-shadow: 0 60px 60px -60px rgba(53, 151, 52, 0.6);
+    border-radius: 4px;
+    object-fit: cover;
+    width: 100%;
+    display: block;
+    
+}
+
+.cardContainer:hover .bgImage{
+    box-shadow: 0 60px 60px -60px rgba(53, 151, 52, 0.9);
+}
+
+.principalImage{
+    position: absolute;
+    bottom: 0;
+    left:0;
+    right:0;
+    margin: auto;
+    transform: translateY(25%);
+    transition: 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.cardContainer:hover .principalImage{
+    opacity: 1;
+    transform: translateY(10%);
+}
+
+.overlay{
+    position:absolute;
+    bottom:0;
+    height: 100%;
+    width: 100%;
+    border-radius: 4px;
+    background-image: linear-gradient(
+        to bottom,
+        transparent 10%,
+        rgba(22,22,22,0.5) 50%,
+        rgba(22,22,22,1) 95%
+    );
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+.cardContainer:hover .overlay{
+    opacity: 1;
+}

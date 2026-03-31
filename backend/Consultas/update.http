@@ -1,0 +1,17 @@
+### Actualizar una compañia
+PATCH http://localhost:7777/api/companies/2
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwidXNlcm5hbWUiOiJhZG1pbiIsImlhdCI6MTc3MDkxODU3MCwiZXhwIjoxNzcxMDA0OTcwfQ.I-C3FLCpru16nz-1UUqCqZJxrA-auJYB0Uylqd-PSsI
+
+{
+  "slug": "updatedSlug3"
+}
+
+### Actualizar un usuario manager
+PATCH http://localhost:7777/api/users/6
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwidXNlcm5hbWUiOiJhZG1pbiIsImlhdCI6MTc3MDkxODU3MCwiZXhwIjoxNzcxMDA0OTcwfQ.I-C3FLCpru16nz-1UUqCqZJxrA-auJYB0Uylqd-PSsI
+
+{
+  "username": "updatedUser"
+}

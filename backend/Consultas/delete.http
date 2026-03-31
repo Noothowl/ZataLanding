@@ -1,0 +1,5 @@
+### Borrar una compañia
+DELETE http://localhost:7777/api/companies/2
+
+### Borrar un usuario manager
+DELETE http://localhost:7777/api/users/6
